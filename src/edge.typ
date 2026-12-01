@@ -7,12 +7,6 @@
 
 #let unsupported-args = (
     "corner-radius",
-    "label",
-    "label-pos",
-    "label-side",
-    "label-sep",
-    "label-angle",
-    "label-anchor",
     "snap-to",
     "snap-method",
     "in-math",
