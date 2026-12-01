@@ -25,48 +25,48 @@ See the [manual](https://raw.githubusercontent.com/felsenhower/typst-autograph/r
 <table>
   <tr>
     <td align="center" valign="middle" width="33%">
-      <img src="examples/styling.svg" alt="A styled graph.">
+      <a href="examples/styling.svg"><img src="examples/styling.svg" alt="A styled graph."></a>
       <br>
       <sub>A styled graph (<a href="examples/styling.typ">source</a>).</sub>
     </td>
     <td align="center" valign="middle" colspan="2">
-      <img src="examples/mix-fletcher.svg" alt="Mixing with Fletcher elements.">
+      <a href="examples/mix-fletcher.svg"><img src="examples/mix-fletcher.svg" alt="Mixing with Fletcher elements."></a>
       <br>
       <sub>Mixing with Fletcher elements (<a href="examples/mix-fletcher.typ">source</a>).</sub>
     </td>
   </tr>
   <tr>
     <td align="center" valign="middle" colspan="3">
-      <img src="examples/ltr.svg" width="780" alt="A left-to-right graph.">
+      <a href="examples/ltr.svg"><img src="examples/ltr.svg" width="780" alt="A left-to-right graph."></a>
       <br>
       <sub>Left-to-right layout with <code>rankdir: ltr</code> (<a href="examples/ltr.typ">source</a>).</sub>
     </td>
   </tr>
   <tr>
     <td align="center" valign="middle">
-      <img src="examples/twopi.svg" width="260" alt="A radial layout.">
+      <a href="examples/twopi.svg"><img src="examples/twopi.svg" width="260" alt="A radial layout."></a>
       <br>
       <sub>Radial layout with the <code>twopi</code> engine (<a href="examples/twopi.typ">source</a>).</sub>
     </td>
     <td align="center" valign="middle">
-      <img src="examples/shapes.svg" width="260" alt="Different node shapes.">
+      <a href="examples/shapes.svg"><img src="examples/shapes.svg" width="260" alt="Different node shapes."></a>
       <br>
       <sub>Different node shapes (<a href="examples/shapes.typ">source</a>).</sub>
     </td>
     <td align="center" valign="middle">
-      <img src="examples/multi-edges.svg" alt="Multiple edges between two nodes.">
+      <a href="examples/multi-edges.svg"><img src="examples/multi-edges.svg" alt="Multiple edges between two nodes."></a>
       <br>
       <sub>Multiple edges between the same nodes (<a href="examples/multi-edges.typ">source</a>).</sub>
     </td>
   </tr>
   <tr>
     <td align="center" valign="middle">
-      <img src="examples/neato.svg" width="250" alt="A spring-model layout.">
+      <a href="examples/neato.svg"><img src="examples/neato.svg" width="250" alt="A spring-model layout."></a>
       <br>
       <sub>Spring-model layout with the <code>neato</code> engine (<a href="examples/neato.typ">source</a>).</sub>
     </td>
     <td align="center" valign="middle" colspan="2">
-      <img src="examples/marks.svg" alt="Different edge marks.">
+      <a href="examples/marks.svg"><img src="examples/marks.svg" alt="Different edge marks."></a>
       <br>
       <sub>Bidirectional edges and custom marks (<a href="examples/marks.typ">source</a>).</sub>
     </td>
