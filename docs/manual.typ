@@ -557,7 +557,7 @@ The following steps are performed:
 ].
 + *Shift the layout:* Since we guarantee that the first node is positioned at `(0pt, 0pt)`, we shift all nodes and edges accordingly.
 + *Draw the graph:* Nodes are drawn as `fletcher.node` and edges as `fletcher.edge`. All other elements are passed through unchanged. For the nodes, we use the previously computed positions.
-For the edges, we use the new #link("https://fletcher-package.github.io/manual/edges.html#edge-kinds")[`custom`] edge kind in combination with #link("https://cetz-package.github.io/docs/api/draw-functions/shapes/bezier/")[`cetz.draw.bezier`].
+  For the edges, we use the new #link("https://fletcher-package.github.io/manual/edges.html#edge-kinds")[`custom`] edge kind in combination with #link("https://cetz-package.github.io/docs/api/draw-functions/shapes/bezier/")[`cetz.draw.bezier`].
 
 
 = Function Reference <func-ref>
