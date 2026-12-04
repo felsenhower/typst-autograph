@@ -77,6 +77,10 @@ See the [manual](https://raw.githubusercontent.com/felsenhower/typst-autograph/r
 
 ## Changelog
 
+### Upcoming
+
+- Add edge labels. Fletcher's `label` and `label-*` arguments are passed through unchanged. The new `alabel`, `alabel-pos`, `alabel-fill`, and `alabel-angle` arguments add automatic labels whose space is reserved by the layout engine (Graphviz's `label`, `headlabel`, and `taillabel`).
+
 ### 0.2.0
 
 - Decouple graph styles from diagram styles: You can now pass something like `graph-options: (node-shape: "rect")` and it will only apply to autograph nodes.
@@ -110,6 +114,5 @@ See the [manual](https://raw.githubusercontent.com/felsenhower/typst-autograph/r
 ## Limitations / Planned Features
 
 - It would be nice to add a `graph` function in which we can optionally enclose our nodes and edges. This would allow us to have multiple graphs that are rendered independently from each other. The `graph` function should have an optional parameter `origin` that puts the root node to that location (instead of `(0pt, 0pt)`). This may also come in handy when we're only dealing with one graph.
-- We're currently not supporting edge labels.
 - Since fletcher v0.6.0, fletcher nodes can also directly be placed inside a `cetz.canvas`. Might be an option for us as well.
 - Missing something? Create an [Issue](https://github.com/felsenhower/typst-autograph/issues/new)!

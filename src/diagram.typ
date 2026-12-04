@@ -4,7 +4,8 @@
 #import "./edge.typ": is-autograph-edge
 #import "./paths.typ": replace-bounds, bezier-segments
 #import "./point.typ": point-to-array
-#import "./layout.typ": check-nodes, check-edges, make-node-measurements, make-layout
+#import "./layout.typ": check-nodes, check-edges, make-node-measurements, make-label-measurements, make-layout
+#import "./auto-label.typ": auto-label-node
 #import "./style.typ": (
     split-graph-options,
     make-graph-style,
@@ -55,12 +56,20 @@
                     edge.tail,
                     edge.head
                 )
-                fletcher.edge(
-                    ..points,
-                    snap-to: (edge.tail, edge.head),
-                    snap-method: "trim",
-                    ..effective-edge-args(edge, graph-style),
-                    path: path-fun
+                (
+                    fletcher.edge(
+                        ..points,
+                        snap-to: (edge.tail, edge.head),
+                        snap-method: "trim",
+                        ..effective-edge-args(edge, graph-style),
+                        path: path-fun
+                    ),
+                    ..edge.auto-labels.map(
+                        auto-label => auto-label-node(
+                            point-to-array(auto-label.position),
+                            auto-label,
+                        )
+                    ),
                 )
             } else {
                 elem
@@ -112,8 +121,9 @@
     check-edges(elements)
     context {
         let elements = make-node-measurements(elements, graph-style)
+        let elements = make-label-measurements(elements)
         let elements = make-layout(elements, layout-options)
-        let rendered-elements = render-elements(elements, graph-style)
+        let rendered-elements = render-elements(elements, graph-style).flatten()
         fletcher.diagram(
             axes: axes,
             ..diagram-args,

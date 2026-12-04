@@ -5,6 +5,7 @@
 #import "./point.typ": subtract-points
 #import "./util.typ": check-is-of-type
 #import "./style.typ": effective-node-args
+#import "./auto-label.typ": auto-label-node, graphviz-label-name
 
 #let check-nodes(elements) = {
     check-is-of-type(elements, array)
@@ -52,6 +53,26 @@
                     )
                 )
                 extend-element(elem, (measurements: measurements))
+            } else {
+                elem
+            }
+        }
+    )
+}
+
+#let make-label-measurements(elements) = {
+    check-is-of-type(elements, array)
+    elements.map(
+        elem => {
+            if is-autograph-edge(elem) {
+                let auto-labels = get-value(elem).auto-labels.map(
+                    auto-label => auto-label + (
+                        measurements: measure(
+                            fletcher.diagram(auto-label-node((0, 0), auto-label))
+                        )
+                    )
+                )
+                extend-element(elem, (auto-labels: auto-labels))
             } else {
                 elem
             }
@@ -110,10 +131,20 @@
         ..edges.pairs().map(
             ((name, elem)) => {
                 let edge = get-value(elem)
+                let label-sizes = edge.auto-labels.map(
+                    auto-label => (
+                        graphviz-label-name(auto-label.pos),
+                        (
+                            width: auto-label.measurements.width,
+                            height: auto-label.measurements.height,
+                        )
+                    )
+                ).to-dict()
                 diagraph-layout.edge(
                     str(edge.tail),
                     str(edge.head),
                     name: name,
+                    ..label-sizes,
                 )
             }
         ),
@@ -149,6 +180,20 @@
             (name, points)
         }
     ).to-dict()
+    let edge-label-positions = layout.edges.map(
+        (edge) => {
+            let positions = ("label", "headlabel", "taillabel").map(
+                key => {
+                    let found = edge.at(key)
+                    // Graphviz returns the label center; `none` if it has no label.
+                    (key, if found == none { none } else {
+                        subtract-points((x: found.x, y: found.y), position-offset)
+                    })
+                }
+            ).to-dict()
+            (edge.name, positions)
+        }
+    ).to-dict()
     elements.enumerate().map(
         ((i, elem)) => {
             if is-autograph-node(elem) {
@@ -156,7 +201,13 @@
                 extend-element(elem, (position: node-positions.at(name)))
             } else if is-autograph-edge(elem) {
                 let name = edge-name(i)
-                extend-element(elem, (points: edge-paths.at(name)))
+                let label-positions = edge-label-positions.at(name)
+                let auto-labels = get-value(elem).auto-labels.map(
+                    auto-label => auto-label + (
+                        position: label-positions.at(graphviz-label-name(auto-label.pos))
+                    )
+                ).filter(auto-label => auto-label.position != none)
+                extend-element(elem, (points: edge-paths.at(name), auto-labels: auto-labels))
             } else {
                 elem
             }

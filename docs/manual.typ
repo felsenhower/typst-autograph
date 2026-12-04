@@ -373,6 +373,34 @@ Bidirectional edges are similar: Simply add marks on both ends. We export the `d
 
 Edges can be styled using the same style arguments as fletcher edges. See @styling for details.
 
+=== Edge labels <edge-labels>
+
+There are two kinds of edge labels. Fletcher's `label` argument (and `label-pos`, `label-side`, ...) is passed to fletcher unchanged: the label is placed on the finished edge and does not influence the layout.
+
+The `alabel` argument adds an _automatic_ label. Its size is given to Graphviz, which reserves space for it, so it does not overlap other elements. By default, it is placed in the middle of the edge. Use `alabel-pos` with `start`, `center`, or `end` to place it near the tail, in the middle, or near the head. `alabel-fill` and `alabel-angle` set the background and rotation.
+
+```example
+#diagram(
+  node(<foo>),
+  node(<bar>),
+  edge(<foo>, <bar>, alabel: [Hello], alabel-fill: yellow),
+)
+```
+
+To set up several automatic labels, pass an array of up to three labels. Each entry is either content or a dictionary with the keys `body`, `pos`, `fill`, and `angle`. The positions must be unique, and `alabel-pos` can not be used in this case.
+
+```example
+#diagram(
+  node(<foo>),
+  node(<bar>),
+  edge(<foo>, <bar>, alabel: (
+    (body: [Tail], pos: start),
+    [Middle],
+    (body: [Head], pos: end),
+  )),
+)
+```
+
 === Graph options <graph-options>
 
 Graph options can be separated into *layout options* and *styling options*. Layout options influence the positioning of nodes and edges, while styling options control their appearance.
