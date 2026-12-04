@@ -5,7 +5,7 @@
     fill: white,
 )
 
-#import "@local/autograph:0.2.0": diagram, node, edge
+#import "/lib.typ": diagram, node, edge
 #diagram(
     node(<foo>),
     node(<bar>),

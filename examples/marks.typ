@@ -5,7 +5,7 @@
     fill: white,
 )
 
-#import "@local/autograph:0.2.0" as autograph: diagram, node, edge
+#import "/lib.typ" as autograph: diagram, node, edge
 #diagram(
     graph-options: (rankdir: ltr),
     edge-stroke: 1pt + blue,

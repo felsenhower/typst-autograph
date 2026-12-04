@@ -17,7 +17,7 @@ compile-manual:
     typst compile --root . docs/manual.typ docs/manual.pdf
 
 compile-examples:
-    cd examples && for f in *.typ ; do printf 'Compiling "%s"...\n' "$f" && typst compile --format svg "$f" ; done
+    cd examples && for f in *.typ ; do printf 'Compiling "%s"...\n' "$f" && typst compile --root .. --format svg "$f" ; done
 
 build-deps:
     # Prerequisites:
@@ -33,7 +33,9 @@ _package:
     cp typst.toml autograph/
     cp lib.typ autograph/
     cp README.md autograph/
-    cp -r examples autograph/
+    mkdir -p autograph/examples
+    for f in examples/*.svg ; do cp "$f" autograph/examples/ ; done
+    for f in examples/*.typ ; do cat "$f" | sed 's+"/lib.typ"+"@preview/autograph:{{VERSION}}"+g' > autograph/"$f" ; done
     cp -r logo autograph/
     mkdir autograph/src
     for f in src/*.typ ; do cp "$f" autograph/src/ ; done
