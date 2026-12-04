@@ -97,7 +97,7 @@
 /// - axes (array): The directions of the coordinate axes, as in `fletcher.diagram`. Note that this only influences how fletcher interprets coordinates, not how the graph is laid out (see @rankdir).
 /// - graph-options (auto, dictionary): Options for the graph. This is a dictionary that may contain the following entries (see @graph-options for details):
 ///   - `engine` (str): The Graphviz layout engine. One of `"circo"`, `"dot"`, `"fdp"`, `"neato"`, `"osage"`, `"sfdp"`, and `"twopi"`. Default: `"dot"`.
-///   - `rankdir` (direction): The direction in which the graph is laid out. One of `ttb`, `btt`, `ltr`, and `rtl`. Default: `ttb`.
+///   - `rankdir` (direction): The direction in which the graph is laid out. One of `ttb`, `btt`, `ltr`, and `rtl`. Only supported by the `"dot"` engine. Default: `ttb`.
 ///   - Any `node-*` or `edge-*` style argument. These only apply to autograph nodes and edges and take precedence over the diagram arguments.
 /// - ..args (arguments): The elements of the diagram, followed by named arguments that are passed on to `fletcher.diagram`.
 #let diagram(
@@ -114,6 +114,10 @@
     if not allowed-engines.contains(engine) {
         panic("Engine \"" + engine + "\" is not allowed. Allowed engines are " + repr(allowed-engines))
     }
+    if "rankdir" in graph-options and engine != "dot" {
+        panic("Option \"rankdir\" is only supported by the \"dot\" engine, got engine \"" + engine + "\".")
+    }
+    
     let diagram-args = args.named()
     let graph-style = make-graph-style(diagram-args, graph-style)
     let elements = args.pos().flatten()
@@ -134,4 +138,8 @@
 
 #let panic-on-illegal-engine() = {
     diagram(graph-options: (engine: "nop",))
+}
+
+#let panic-on-rankdir-with-non-dot-engine() = {
+    diagram(graph-options: (engine: "neato", rankdir: ltr))
 }
